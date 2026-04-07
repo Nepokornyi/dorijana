@@ -1,7 +1,8 @@
 import React from 'react'
 import { Box } from '@/components/ui/box'
-import { motion, Variants } from 'motion/react'
 import { useAnimationsEnabled } from '@/contexts/animation-context'
+import { MotionBox } from '@/lib/motion-components'
+import { motion, Variants } from 'motion/react'
 import { useTranslations } from 'next-intl'
 
 import { MetrostavLogo } from '@/assets/partners/Metrostav'
@@ -10,8 +11,6 @@ import { PrumstavLogo } from '@/assets/partners/Prumstav'
 import { SkanskaLogo } from '@/assets/partners/Skanska'
 import { TrigemaLogo } from '@/assets/partners/Trigema'
 import { CentralGroupLogo } from '@/assets/partners/CentralGroup'
-
-const MotionBox = motion(Box)
 
 const PARTNERS_GRID_CLASSES = [
     'pt-10',

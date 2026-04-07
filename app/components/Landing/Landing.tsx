@@ -5,7 +5,8 @@ import { RotatingText } from '@/components/RotatingText/RotatingText'
 import VideoPlayer from '@/components/VideoPlayer'
 import { LogoText } from '@/assets/logo/LogoText'
 import { useAnimationsEnabled } from '@/contexts/animation-context'
-import { motion, Variants } from 'motion/react'
+import { MotionBox, MotionFlexContainer } from '@/lib/motion-components'
+import { Variants } from 'motion/react'
 import { useTranslations } from 'next-intl'
 
 const parentVariants: Variants = {
@@ -39,9 +40,6 @@ const childVariants: Variants = {
     },
 }
 
-const MotionBox = motion.create(Box)
-const MotionFlexBox = motion.create(FlexContainer)
-
 export const Landing = () => {
     const t = useTranslations('landing')
     const animationsEnabled = useAnimationsEnabled()
@@ -67,7 +65,7 @@ export const Landing = () => {
                     alignItems="items-center"
                     className="bg-black/35 px-10 lg:px-32 xl:px-60 h-screen"
                 >
-                    <MotionFlexBox
+                    <MotionFlexContainer
                         width="w-[400px]"
                         direction="flex-col"
                         gap="gap-4"
@@ -94,7 +92,7 @@ export const Landing = () => {
                                 rotationInterval={2000}
                             />
                         </H3>
-                    </MotionFlexBox>
+                    </MotionFlexContainer>
                 </FlexContainer>
             </MotionBox>
         </Box>

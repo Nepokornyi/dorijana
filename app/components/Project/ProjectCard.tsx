@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import { H3, TypographySmall } from '@/components/ui/typography'
-import { motion, Variants } from 'motion/react'
-import { Box } from '@/components/ui/box'
+import { Variants } from 'motion/react'
+import { MotionBox } from '@/lib/motion-components'
 import type { ProjectItem } from './projects-data'
 
 const cardVariants: Variants = {
@@ -15,8 +15,6 @@ const cardVariants: Variants = {
         },
     },
 }
-
-const MotionBox = motion(Box)
 
 type ProjectCardProps = Readonly<{
     project: ProjectItem

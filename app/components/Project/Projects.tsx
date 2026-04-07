@@ -2,7 +2,8 @@
 
 import { Box } from '@/components/ui/box'
 import { useAnimationsEnabled } from '@/contexts/animation-context'
-import { motion, Variants } from 'motion/react'
+import { MotionBox } from '@/lib/motion-components'
+import { Variants } from 'motion/react'
 import { useTranslations } from 'next-intl'
 import { PROJECT_IMAGES } from './projects-data'
 import { ProjectCard } from './ProjectCard'
@@ -26,8 +27,6 @@ const containerVariants: Variants = {
         },
     },
 }
-
-const MotionBox = motion(Box)
 
 export const Projects = () => {
     const t = useTranslations('projects')
