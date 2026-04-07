@@ -1,8 +1,9 @@
 import { Box } from '@/components/ui/box'
-import { FlexContainer } from '@/components/ui/flexContainer'
 import { H2, H3, P, TypographyMuted } from '@/components/ui/typography'
 import VideoPlayer from '@/components/VideoPlayer'
 import { useAnimationsEnabled } from '@/contexts/animation-context'
+import { slideFromLeft, lineExpand } from '@/lib/animations'
+import { MotionBox, MotionFlexContainer } from '@/lib/motion-components'
 import { motion, stagger, Variants } from 'motion/react'
 import { useTranslations } from 'next-intl'
 
@@ -25,18 +26,6 @@ const parentVariants: Variants = {
     },
 }
 
-const textLeftVariants: Variants = {
-    hidden: { opacity: 0, x: -40 },
-    visible: {
-        opacity: 1,
-        x: 0,
-        transition: {
-            duration: 1.2,
-            ease: 'easeInOut',
-        },
-    },
-}
-
 const textRightVariants: Variants = {
     hidden: { opacity: 0, x: 40 },
     visible: {
@@ -48,20 +37,6 @@ const textRightVariants: Variants = {
         },
     },
 }
-
-const arrowLineVariants: Variants = {
-    hidden: { width: 0 },
-    hover: {
-        width: '100%',
-        transition: {
-            duration: 0.25,
-            ease: 'easeOut',
-        },
-    },
-}
-
-const MotionBox = motion(Box)
-const MotionFlexContainer = motion(FlexContainer)
 
 export const Work = () => {
     const t = useTranslations('work')
@@ -85,7 +60,7 @@ export const Work = () => {
             ))}
 
             <MotionFlexContainer
-                variants={textLeftVariants}
+                variants={slideFromLeft}
                 direction="flex-col"
                 gap="gap-10"
                 className="px-10 lg:px-0 py-10 col-span-2 lg:col-span-1"
@@ -109,7 +84,7 @@ export const Work = () => {
                         <a href="mailto:info@dorijana.cz">{t('contactUs')}</a>
                     </H2>
                     <motion.span
-                        variants={arrowLineVariants}
+                        variants={lineExpand}
                         className="absolute left-0 -bottom-1 h-[1px] bg-primary"
                     />
                 </MotionBox>

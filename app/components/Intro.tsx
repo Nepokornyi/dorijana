@@ -6,6 +6,8 @@ import {
 } from '@/components/ui/typography'
 import { useAnimationsEnabled } from '@/contexts/animation-context'
 import { useLenis } from '@/contexts/lenis-context'
+import { lineExpand } from '@/lib/animations'
+import { MotionBox } from '@/lib/motion-components'
 import { motion, Variants } from 'motion/react'
 import { useTranslations } from 'next-intl'
 
@@ -49,19 +51,6 @@ const childVariants: Variants = {
         },
     },
 }
-
-const arrowLineVariants: Variants = {
-    hidden: { width: 0 },
-    hover: {
-        width: '100%',
-        transition: {
-            duration: 0.25,
-            ease: 'easeOut',
-        },
-    },
-}
-
-const MotionBox = motion.create(Box)
 
 export const Intro = () => {
     const t = useTranslations('intro')
@@ -111,7 +100,7 @@ export const Intro = () => {
                                 </TypographyMuted>
                                 {/* Arrow line */}
                                 <motion.span
-                                    variants={arrowLineVariants}
+                                    variants={lineExpand}
                                     className="absolute left-0 -bottom-1 h-[1px] bg-primary"
                                 />
                             </motion.div>

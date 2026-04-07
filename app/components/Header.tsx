@@ -4,6 +4,8 @@ import { Button } from '@/components/ui/button'
 import { Logo } from '@/assets/logo/Logo'
 import StaggeredMenu from '@/components/ui/StaggerMenu/StaggerMenu'
 import { useAnimationsEnabled } from '@/contexts/animation-context'
+import { lineExpand } from '@/lib/animations'
+import { MotionBox } from '@/lib/motion-components'
 import { motion, stagger, Variants } from 'motion/react'
 import { useLenis } from '@/contexts/lenis-context'
 import { useTranslations } from 'next-intl'
@@ -12,9 +14,7 @@ import { useLocale } from 'next-intl'
 import { routing } from '@/i18n/routing'
 
 const parentVariants: Variants = {
-    hidden: {
-        opacity: 0,
-    },
+    hidden: { opacity: 0 },
     visible: {
         opacity: 1,
         transition: {
@@ -26,42 +26,14 @@ const parentVariants: Variants = {
     },
 }
 
-const logoVariants: Variants = {
-    hidden: {
-        opacity: 0,
-        y: 40,
-    },
+const menuItemVariants: Variants = {
+    hidden: { opacity: 0, y: 40 },
     visible: {
         opacity: 1,
         y: 0,
         transition: { duration: 1.2, ease: 'easeOut' },
     },
 }
-
-const menuVariants: Variants = {
-    hidden: {
-        opacity: 0,
-        y: 40,
-    },
-    visible: {
-        opacity: 1,
-        y: 0,
-        transition: { duration: 1.2, ease: 'easeOut' },
-    },
-}
-
-const arrowLineVariants: Variants = {
-    hidden: { width: 0 },
-    hover: {
-        width: '100%',
-        transition: {
-            duration: 0.25,
-            ease: 'easeOut',
-        },
-    },
-}
-
-const MotionBox = motion.create(Box)
 const MotionButton = motion.create(Button)
 
 const NAV_CONFIG = [
@@ -87,7 +59,7 @@ const LocaleSwitcher = ({
         {routing.locales.map((loc) => (
             <MotionLink
                 key={loc}
-                variants={menuVariants}
+                variants={menuItemVariants}
                 whileHover="hover"
                 href={pathname || '/'}
                 locale={loc}
@@ -100,7 +72,7 @@ const LocaleSwitcher = ({
             >
                 {loc.toUpperCase()}
                 <motion.span
-                    variants={arrowLineVariants}
+                    variants={lineExpand}
                     className="absolute left-0 -bottom-1 h-[1px] bg-white/50"
                 />
             </MotionLink>
@@ -145,7 +117,7 @@ export const Header = () => {
                 transition-colors duration-300
                 ${scrolled ? 'bg-background backdrop-blur-md' : 'bg-transparent'}`}
         >
-            <MotionBox variants={logoVariants}>
+            <MotionBox variants={menuItemVariants}>
                 <Link
                     href="/"
                     aria-label={t('ariaHome')}
@@ -160,7 +132,7 @@ export const Header = () => {
                     <Box className="hidden lg:flex items-center gap-5">
                         {menuItems.map((item) => (
                             <MotionButton
-                                variants={menuVariants}
+                                variants={menuItemVariants}
                                 key={item.label}
                                 variant="link"
                                 size="link"
@@ -170,7 +142,7 @@ export const Header = () => {
                             >
                                 {item.label}
                                 <motion.span
-                                    variants={arrowLineVariants}
+                                    variants={lineExpand}
                                     className="absolute left-0 -bottom-1 h-[1px] bg-white/50"
                                 />
                             </MotionButton>
@@ -185,7 +157,7 @@ export const Header = () => {
                     <Box className="lg:hidden z-50">
                         <StaggeredMenu
                             menuItems={menuItems}
-                            variants={menuVariants}
+                            variants={menuItemVariants}
                             accentColor="#737373"
                         />
                     </Box>
